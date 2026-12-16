@@ -1,0 +1,67 @@
+---
+Language: C
+BasedOnStyle: LLVM
+
+# Indentation: tabs of width 4 for indentation, spaces for alignment
+UseTab: ForContinuationAndIndentation
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+IndentCaseLabels: true
+
+# Line length
+ColumnLimit: 120
+ReflowComments: true
+
+# Braces: Linux kernel style (function braces on own line, others on same line)
+BreakBeforeBraces: Linux
+
+# Pointers: int* p
+PointerAlignment: Left
+DerivePointerAlignment: false
+
+# Short bodies stay on one line (requires clang-format 15+)
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: None
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+
+# Alignment of consecutive lines
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveDeclarations: Consecutive
+AlignConsecutiveMacros: Consecutive
+AlignTrailingComments: true
+AlignEscapedNewlines: Left
+AlignOperands: Align
+
+# Wrapping: break after the parenthesis, one parameter per line
+AlignAfterOpenBracket: AlwaysBreak
+BinPackParameters: false
+BinPackArguments: false
+AllowAllParametersOfDeclarationOnNextLine: false
+PenaltyReturnTypeOnItsOwnLine: 1000
+
+# Long expressions break before the operator
+BreakBeforeBinaryOperators: All
+BreakBeforeTernaryOperators: true
+
+# Spacing
+SpaceAfterCStyleCast: true
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: false
+SpacesBeforeTrailingComments: 2
+
+# Blank lines
+MaxEmptyLinesToKeep: 2
+KeepEmptyLinesAtTheStartOfBlocks: false
+
+# Includes: own headers ("...") first, then system headers (<...>), sorted within groups
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"'
+    Priority: 1
+  - Regex: '^<'
+    Priority: 2
+...
