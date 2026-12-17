@@ -21,9 +21,10 @@ arena_t* arena_init(const size_t size);
     * @brief Initializes Arena at the caller-provided storage.
     * @param[out] are Pre-initialized buffer.
     * @param[in] size Capacity in bytes.
+    * @return ARENA_NULL_ERR or failure and ARENA_OK on success
     * @post err is ARENA_ALLOC_ERR if backing storage cannot be allocated.
 **/
-void arena_pinit(arena_t* const are, const size_t size);
+arena_err_e arena_pinit(arena_t* const are, const size_t size);
 
 
 /**
