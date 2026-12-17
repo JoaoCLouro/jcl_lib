@@ -8,13 +8,12 @@ typedef struct arena_t {
 } arena_t;
 
 
-
 /**
  * @brief Frees all reserved memory allocated in an arena
  * @param[in] are Initialized arena
  * @warning are will be NULL afterwards
 **/
-void free_arena(arena_t* are)
+static void free_arena(arena_t* are)
 {
     if (are == NULL) return;
     free(are->storage);
