@@ -42,7 +42,8 @@ void* arena_alloc(arena_t* const are, const size_t len)
     else if (len > are->size - are->len) {
         are->err = ARENA_ALLOC_ERR;
     }
-
+    
+    void* ptr = are->storage + are->len;
     are->len += len;
-    return are->storage + are->len;
+    return ptr;
 }
