@@ -16,18 +16,19 @@ TEST_BIN_DIR = ./tests/bin
 
 LIB_BASE = $(LIB_DIR)/libbase.so
 LIB_ARENA = $(LIB_DIR)/libarena.so
+LIB_DEQUE = $(LIB_DIR)/libdeque.so
 # Add other libs
 
 
-SHARED_LIBS = $(LIB_BASE) $(LIB_ARENA)
+SHARED_LIBS = $(LIB_BASE) $(LIB_ARENA) $(LIB_DEQUE)
 
 TEST_SRCS = $(wildcard $(TEST_DIR)/*.c)
 TEST_BINS = $(TEST_SRCS:$(TEST_DIR)/%.c=$(TEST_BIN_DIR)/%)
-TEST_LIBS = -larena -lbase
+TEST_LIBS = -larena -ldeque -lbase
 
 BENCH_SRCS = $(shell find $(BENCH_DIR) -name '*.c' -not -path '$(BENCH_BIN_DIR)/*')
 BENCH_BINS = $(BENCH_SRCS:$(BENCH_DIR)/%.c=$(BENCH_BIN_DIR)/%)
-BENCH_LIBS = -larena -lbase # Adds other libs as created
+BENCH_LIBS = -larena -ldeque -lbase # Adds other libs as created
 
 .PHONY: all directories test bench clean
 
@@ -49,6 +50,10 @@ $(LIB_BASE): $(BUILD_DIR)/base.o
 
 $(LIB_ARENA): $(BUILD_DIR)/arena.o $(LIB_BASE)
 	$(CC) $(LDFLAGS) -o $@ $< -L$(LIB_DIR) -lbase -Wl,-rpath,'$$ORIGIN'
+
+# The deque has no dependency on base
+$(LIB_DEQUE): $(BUILD_DIR)/deque.o
+	$(CC) $(LDFLAGS) -o $@ $<
 
 
 
