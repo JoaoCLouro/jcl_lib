@@ -1,0 +1,60 @@
+CC = clang
+CFLAGS = -O3 -fPIC -I./include
+LDFLAGS = -shared
+
+SRC_DIR = ./src
+INC_DIR = ./include
+LIB_DIR = ./lib
+BUILD_DIR = ./build
+
+TEST_DIR = ./tests
+TEST_BIN_DIR = ./tests/bin
+
+LIB_BASE = $(LIB_DIR)/libbase.so
+LIB_ARENA = $(LIB_DIR)/libarena.so
+# Add other libs
+
+
+SHARED_LIBS = $(LIB_BASE) $(LIB_ARENA)
+
+TEST_SRCS = $(wildcard $(TEST_DIR)/*.c)
+TEST_BINS = $(TEST_SRCS:$(TEST_DIR)/%.c=$(TEST_BIN_DIR)/%)
+TEST_LIBS = -larena -lbase
+
+all: directories $(SHARED_LIBS) $(TEST_BINS)
+
+directories:
+	@mkdir -p $(LIB_DIR)
+	@mkdir -p $(BUILD_DIR)
+	@mkdir -p $(TEST_BIN_DIR)
+
+# Rule to compile execution .c files to .o files automatically
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# All other libs depend on base
+$(LIB_BASE): $(BUILD_DIR)/base.o	
+	$(CC) $(LDFLAGS) -o $@ $<
+
+$(LIB_ARENA): $(BUILD_DIR)/arena.o $(LIB_BASE)
+	$(CC) $(LDFLAGS) -o $@ $< -L$(LIB_DIR) -lbase -Wl,-rpath,'$$ORIGIN'
+
+
+
+# Rule to compile AND link test executables against the custom libraries
+$(TEST_BIN_DIR)/%: $(TEST_DIR)/%.c $(SHARED_LIBS)
+	$(CC) -O3 -I./include $< -o $@ -L$(LIB_DIR) $(TEST_LIBS) -Wl,-rpath=$$(pwd)/$(LIB_DIR)
+
+test: all
+	@echo "Running tests..."
+	@for test in $(TEST_BINS); do \
+		echo "=> Executing $$test"; \
+		./$$test || exit 1; \
+	done
+
+clean:
+	rm -rf $(BUILD_DIR)/* $(LIB_DIR)/*
+	@echo "Cleaned execution build and lib folders."
+	rm -rf $(TEST_BIN_DIR)/*
+	@echo "Cleaned test bin folders."
+

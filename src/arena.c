@@ -26,7 +26,7 @@ arena_t* arena_init(const size_t size)
     // Allocates only size bytes
     // Void ptr takes different sizes between OS's
     // Deviding by sizeof void ptr makes it so only size bytes are allocated even if in a void ptr scale
-    void* str = calloc(1, size/sizeof(void));
+    void* str = calloc(1, size/sizeof(void*));
     are->storage = str;
     if (arena_pinit(are, size) != ARENA_OK) return NULL;
     return are;

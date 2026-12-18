@@ -108,3 +108,11 @@ void test_alloc()
 
     arena_destroy(are, true);
 }
+
+int main()
+{
+    test_arena_inits_return_arenas();
+    test_arena_reset_clear_arenas();
+    test_arena_destroyer_resets_and_frees();
+    test_alloc();
+}
