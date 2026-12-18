@@ -1,13 +1,12 @@
 #ifndef BASE_H
-
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdlib.h>
+#define BASE_H
 
 typedef enum {
-    ARENA_NULL_ERR,
     ARENA_OK,
-    ARENA_ALLOC_ERR
+    ARENA_NULL_ERR,
+    ARENA_STORAGE_USED_ERR,
+    ARENA_ALLOC_ERR,
+    ARENA_ALIGNMENT_ERR,
 } arena_err_e;
 
 #endif
