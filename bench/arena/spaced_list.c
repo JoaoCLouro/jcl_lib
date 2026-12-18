@@ -6,11 +6,11 @@
 #include <time.h>
 
 
-const int NODE_COUNT = 100;
+const int NODE_COUNT = 1000;
 
 
 typedef struct node {
-    node* next;
+    struct node* next;
     char value;
 } node;
 
@@ -42,7 +42,7 @@ static node* new_arena_node(arena_t* const are, char value)
 
 static node* init_first_node(char value)
 {
-    node* node = {0};
+    node* node = calloc(1, sizeof(struct node));
     node->value = ' ';
     return node;
 }
@@ -62,7 +62,7 @@ int main()
     
     time_req = clock() - time_req;
     
-    printf("Time elapsed %ld", time_req);
+    printf("Time elapsed %ld \n", time_req);
     n = 0;
     destroy_chain_until_first(last);
 
@@ -78,6 +78,7 @@ int main()
 
     time_req = clock() - time_req;
 
-    printf("Time elapsed with arena %ld", time_req);
+    printf("Time elapsed with arena %ld \n", time_req);
     arena_destroy(are, true);
+    free(last);
 }
