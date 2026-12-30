@@ -17,4 +17,10 @@ typedef enum {
     DEQUE_ALLOC_ERR,
 } deque_err_e;
 
+// status codes returned by the dynamic array operations
+typedef enum {
+    DYN_ARRAY_OK,
+
+} dyn_array_err_e;
+
 #endif
