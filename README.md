@@ -16,8 +16,8 @@ This repository is a personal library for common usefull funcitonality ranging f
 
 ### Collections
 
--> A deque implementation that could be used both as a stack or as a queue for maximum functionality and versatility possible.
-   Implements common functions and methods as well as an interator api for the structure itself.
+-> A deque list implementation that could be used both as a stack or as a queue for maximum functionality and versatility possible.
+   Implements common functions and methods as well as an interator api for the structure itself. 
    
    Use with:
    ```c
