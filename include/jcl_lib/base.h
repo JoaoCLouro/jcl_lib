@@ -19,6 +19,7 @@ typedef enum {
 
 // status codes returned by the dynamic array operations
 typedef enum {
+    DYN_ARRAY_DESTROYED,
     DYN_ARRAY_OK,
     DYN_ARRAY_NOT_INITIALIZED,
     DYN_ARRAY_ALLOC_ERR,
