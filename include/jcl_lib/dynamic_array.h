@@ -30,6 +30,8 @@ dyn_array_t* init_array(const size_t capacity, const size_t element_size);
  *   @brief Destroys an initialized array
  *   @param[in,out] array    Initialized dynamic array
  *   @warning Only destroys the array, doesn't rewrite its pointer value
+ *   @warning Will leave all size_t values in their default value with no meaning left
+ *   @warning Will set `status` to DYN_ARRAY_DESTROYED
  */
 void destroy_dyn_array(dyn_array_t* array);
 
